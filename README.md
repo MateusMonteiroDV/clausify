@@ -1,8 +1,10 @@
-# Clausify — Multi-Tenant B2B Contract Intelligence & Compliance Platform
+# Clausify
 
-**Clausify** is a multi-tenant B2B document intelligence and contract compliance platform built with **Go (Gin, GORM, PostgreSQL)**, **React / TypeScript**, and **Google Gemini (`google.golang.org/genai`)**. It automates contract ingestion, structured clause & risk extraction, obligation deadline tracking, and full audit logging across isolated organization tenants.
+Clausify helps teams review contracts and track deadlines. Upload a PDF to extract clauses, risk ratings and obligations with Gemini, then review the source text and suggested dates in a React dashboard.
 
----
+The current MVP uses Go, Gin, PostgreSQL and React with TypeScript. The API runs analysis in a background goroutine. The proposed queue, vector search and telemetry components are described separately in the [architecture plan](./archtecture.md).
+
+> Treat generated risk scores and extracted dates as suggestions. Check the original contract before acting on them. The backend sends extracted text to Gemini, so use synthetic documents for demos.
 
 ## Implemented v1 Pipeline
 
@@ -26,7 +28,7 @@ flowchart LR
   - **Clauses:** `clause_type` (e.g., `PENALIDADE`, `RESCISÃO`, `PRAZO`, `PAGAMENTO`, `CONFIDENCIALIDADE`), `extracted_text`, `summary`, `risk_level` (`LOW | MEDIUM | HIGH | CRITICAL`), `confidence`, and `page_number`.
   - **Obligations:** `title`, `description`, `due_date` (`YYYY-MM-DD`), `is_recurring`, and `recurrence_interval`.
   - **Overall Risk Score:** `0–100` contract risk rating.
-- **Enterprise Governance & Multi-Tenancy:** JWT authentication, organization-scoped records (`org_id`), and a real PostgreSQL Audit Log pipeline (`GET /api/v1/audit-logs`) surfaced in the React UI.
+- **Enterprise Governance & Multi-Tenancy:** JWT authentication, organization-scoped records (`org_id`), and PostgreSQL audit logs (`GET /api/v1/audit-logs`) surfaced in the React UI.
 
 ---
 
@@ -49,7 +51,8 @@ flowchart LR
 - **Clauses:** `GET /documents/:id/clauses`, `POST /documents/:id/clauses`
 - **Obligations:** `GET /obligations`, `POST /obligations`, `PATCH /obligations/:id`, `DELETE /obligations/:id`
 - **Audit Logs:** `GET /audit-logs`
-- **Health:** `GET /health`
+
+The health check is available at `GET /health`, outside the API v1 prefix.
 
 ---
 
@@ -71,9 +74,3 @@ cd frontend
 npm install
 npm run dev
 ```
-
----
-
-## Target Scale Blueprint
-
-> **Architecture Note:** [`archtecture.md`](./archtecture.md) documents the **target future scale-out architecture** (FastAPI + Celery/Redis task queues, AWS S3 presigned URLs, PostgreSQL Row-Level Security + `pgvector` semantic chunking, Zero Data Retention PII redaction, and OpenTelemetry). The current repository implements the **v1 MVP in Go (Gin) + Google Gemini + PostgreSQL + React/TypeScript**.
