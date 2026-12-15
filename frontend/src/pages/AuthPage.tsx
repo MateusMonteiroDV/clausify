@@ -1,6 +1,7 @@
+import ClausifyMark from '../components/ClausifyMark';
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { Shield, Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { authService } from '../services';
 import { useAuthStore } from '../store/authStore';
@@ -37,9 +38,7 @@ export default function AuthPage() {
     <div className="auth-page">
       <div className="auth-card animate-fade-in">
         <div className="auth-logo">
-          <div className="auth-logo-icon">
-            <Shield size={22} color="white" />
-          </div>
+          <ClausifyMark size={40} />
           <span className="auth-logo-text">Clausify</span>
         </div>
 

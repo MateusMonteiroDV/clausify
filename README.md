@@ -1,3 +1,5 @@
+<img src="frontend/public/brand/clausify.svg" width="72" height="72" alt="" />
+
 # Clausify
 
 Clausify helps teams review contracts and track deadlines. Upload a PDF to extract clauses, risk ratings and obligations with Gemini, then review the source text and suggested dates in a React dashboard.

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Building, Shield, Users, Key, Save, Check } from 'lucide-react';
+import { Building, Shield, Users, Save, Check } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 
 export default function SettingsPage() {

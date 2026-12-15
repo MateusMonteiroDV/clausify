@@ -1,5 +1,6 @@
+import ClausifyMark from './ClausifyMark';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, FileText, AlertTriangle, Settings, Activity, LogOut, Shield } from 'lucide-react';
+import { LayoutDashboard, FileText, AlertTriangle, Settings, Activity, LogOut } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 
 const navItems = [
@@ -26,9 +27,7 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
-        <div className="sidebar-logo-icon">
-          <Shield size={20} color="white" />
-        </div>
+        <ClausifyMark inverse size={34} />
         <span className="sidebar-logo-text">Clausify</span>
       </div>
 

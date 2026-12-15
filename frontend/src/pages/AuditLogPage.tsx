@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { RefreshCw, FileText, Activity } from 'lucide-react';
+import { RefreshCw, Activity } from 'lucide-react';
 import { auditService } from '../services';
 import { formatDate, Spinner } from '../components/ui';
 
